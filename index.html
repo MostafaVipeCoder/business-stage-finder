@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اعرف مرحلة شركتك</title>
+<meta name="claude:search" content="A growth-stage self-assessment for small business owners, in Arabic by default with an English option. The owner answers short multiple-choice questions, then sees which of the five stages of small business growth the company is in, its top priority, an action checklist, and a map of eight factors. A team game mode lets up to four players guess the stage and bet coins on the priority before a step-by-step reveal. Past assessments are saved to track progress. Similar to an investment readiness or business maturity assessment, with a steel grey, black and red look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#23282d);--ink:light-dark(#0c0e10,#f1f4f6);--soft:light-dark(#46505a,#aeb8c1);--line:light-dark(#aab4bd,#46505a);--red:light-dark(#cf1f14,#ff5a4c);--slab:light-dark(#0c0e10,#000);--f:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;--h:"Inter Tight","IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(26px,4vw,52px)}.soft{color:var(--soft)}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:3px;background:none;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid var(--red);outline-offset:2px}h2:focus{outline-offset:6px}h2:focus:not(:focus-visible){outline:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+header h1{font-size:22px}header button{border-color:var(--line)}
+</style>
+<header><div class="wrap"><h1 id="title">اعرف مرحلة شركتك</h1><div class="row"><button id="lang" lang="en">English</button></div></div></header>
+
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel)}
+.ask{padding:clamp(18px,3vw,38px)}.ask h2{margin:6px 0 20px}
+.co{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:22px}
+.co input{flex:1 1 200px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel);font-size:16px}
+.team{display:flex;gap:10px;align-items:center;min-height:44px;margin:-14px 0 14px;cursor:pointer}.team input{width:22px;height:22px;flex:none;accent-color:#cf1f14}
+.opt{display:block;width:100%;text-align:start;margin-bottom:8px;border-color:var(--line);padding:12px 15px}
+.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stairs{background:var(--slab);color:#fff;display:flex;flex-direction:column;padding:clamp(18px,3vw,32px);gap:18px;justify-content:space-between}
+.steps{display:flex;align-items:flex-end;gap:5px;height:230px}
+.steps div{flex:1;background:#3a434b;padding:9px 7px;font-size:13px;line-height:1.2;font-weight:600;overflow-wrap:normal}
+.steps b{display:block;font:700 24px/1 var(--h);margin-bottom:5px}.steps .on{background:#d9251a}
+.prog{height:6px;background:var(--line);margin-bottom:16px}.prog i{display:block;height:100%;background:var(--red)}
+@media(max-width:940px){.quiz{grid-template-columns:minmax(0,1fr)}.stairs .steps{height:150px}}
+@media(max-width:520px){.steps span{font-size:0}.steps div{text-align:center}.steps .on span{font-size:13px}.steps .on{flex:2}}
+</style>
+<main>
+<section id="quiz" class="wrap"><div class="quiz">
+ <div class="ask"><div class="prog"><i id="bar" style="width:0"></i></div>
+  <div class="co"><label for="company" id="lco">اسم الشركة</label><input id="company" maxlength="60" autocomplete="organization"></div>
+  <label class="team"><input type="checkbox" id="team"><span id="lteam"></span></label>
+  <p class="soft" id="count"></p><h2 id="q" tabindex="-1"></h2><div id="opts"></div>
+  <div class="row" style="margin-top:16px"><button id="back"></button><button id="next" class="main"></button></div></div>
+ <div class="stairs"><p id="intro"></p><div class="steps" id="steps1"></div><div style="display:grid;gap:10px"><button id="paper" style="background:#fff;color:#0c0e10;border-color:#fff;font-weight:600"></button><button id="demo" style="border-color:#fff"></button></div></div>
+</div></section>
+
+<style>
+.read{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--panel)}
+.big{padding:clamp(18px,3vw,38px)}.big h2{font-size:clamp(36px,5.5vw,60px);margin:4px 0 14px}.big p+p{margin-top:12px}
+.top{background:light-dark(#cf1f14,#a5180f);color:#fff;margin-top:clamp(20px,3vw,36px)}.top h2{font-size:clamp(32px,5vw,52px);margin:4px 0 14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,52px)}
+.act{display:flex;gap:12px;padding:12px 0;border-top:1px solid;cursor:pointer;min-height:44px}.act input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#0c0e10}.act:has(:checked) span{text-decoration:line-through;opacity:.75}
+.goal{border-top:3px solid;padding:12px 0;font-weight:600;font-size:18px}
+.fac{display:grid;grid-template-columns:minmax(0,2.2fr) 150px minmax(0,4fr) minmax(0,1.3fr);gap:4px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lv{display:flex;gap:4px}.lv i{flex:1;height:16px;border:1.5px solid var(--ink)}.lv .f{background:var(--ink)}
+.fac.t .f{background:var(--red)}.fac.t .lv i{border-color:var(--red)}.fac.t strong{color:var(--red)}
+.fac>:last-child{font-size:14px;font-weight:600}.fac small{display:block;font-size:13px;font-weight:400}
+.note{background:var(--panel);padding:16px 18px;margin-top:18px}.note ul{margin:8px 0 0;padding-inline-start:20px}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+textarea{width:100%;height:180px;margin-top:12px;font:16px/1.5 var(--f)}
+@media(max-width:800px){.read,.two{grid-template-columns:minmax(0,1fr)}.fac{grid-template-columns:minmax(0,1fr) 120px}.fac p{grid-column:1/-1}.fac>:last-child{grid-column:1/-1}}
+@media(max-width:480px){.hist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.pl{background:var(--panel);padding:18px;margin-top:14px}.pl .row label{flex:1 1 180px}.pl label{display:block;font-size:14px}
+.pl input,.pl select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);font:16px var(--f)}
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;align-items:end}
+.sc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,3fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.sc b:last-child{font:700 26px/1 var(--h)}
+.sc.w{color:var(--red)}
+@media(max-width:600px){.coins{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{grid-template-columns:minmax(0,1fr) auto}.sc p{grid-column:1/-1;grid-row:2}}
+</style>
+<style>
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.nb{display:flex;gap:6px}.nb button{width:48px;padding:0;font-weight:600}.nb [aria-pressed=true]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#0c0e10)}
+@media(max-width:520px){.qr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quick" hidden></section>
+<section id="bets" class="wrap" hidden></section>
+<section id="reveal" hidden></section>
+<section id="result" hidden></section>
+<section class="band" id="history" hidden><div class="wrap"><h2 id="hh" style="margin-bottom:14px"></h2><div id="hl"></div></div></section>
+<footer class="wrap band soft" id="foot" style="font-size:14px"></footer>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Every text is [English, Arabic]
+const UI={
+title:['Business stage finder','اعرف مرحلة شركتك'],co:['Business name','اسم الشركة'],
+intro:['Answer 13 or 14 short questions. You will see which of the five growth stages your business is in, and the one thing to fix first.','أجب عن 13 أو 14 سؤالاً قصيراً لتعرف في أي مرحلة من مراحل النمو الخمس تقع شركتك، وما أول شيء يجب أن تعالجه.'],
+demo:['See an example result','شاهد نتيجة كمثال'],back:['Back','السابق'],next:['Next','التالي'],see:['See my result','اعرض نتيجتي'],
+p1:['Where you are','أين أنت الآن'],p2:['How strong you are','ما مدى قوتك'],of:['of','من'],
+stage:['Stage','المرحلة'],ex:['Example result. Nothing here is saved.','نتيجة كمثال، ولن يتم حفظها.'],
+kq:['The question to answer now','السؤال الأهم الآن'],risk:['Main risk','الخطر الأكبر'],votes:['Your answers by stage','إجاباتك حسب المرحلة'],
+topp:['Your top priority','أولويتك الأولى'],why:['Why this comes first','لماذا تبدأ بهذا'],do30:['Do this in the next 30 days','نفّذ هذا خلال 30 يوماً'],done:['Work toward being able to say','اعمل حتى تستطيع أن تقول'],
+then:['Then work on these','ثم اعمل على'],map:['Your eight factors','العوامل الثمانية في شركتك'],mapn:['Strength out of 4, sorted by what needs attention first.','القوة من 4، مرتبة حسب الأولى بالاهتمام.'],
+im:[['Can wait at this stage','يمكن أن ينتظر الآن'],['Important now','مهم الآن'],['Critical now','حاسم الآن']],was:['Last time','المرة السابقة'],
+mixed:['Your answers point to more than one stage','إجاباتك تشير إلى أكثر من مرحلة'],mixn:['A gap of two stages or more creates strain. Check these:','الفارق بمرحلتين أو أكثر يسبب ضغطاً على الشركة. راجع هذه النقاط:'],looks:['looks like stage','تشبه المرحلة'],
+nextup:['Get ready for what comes next','استعد لما هو قادم'],nextn:['These matter more in the next stage. Build them before you need them:','هذه العوامل تزداد أهمية في المرحلة التالية. ابدأ في بنائها قبل أن تحتاجها:'],
+same:['The next stage leans on the same factors, only harder. Bring every critical one to at least 3 out of 4 before you speed up.','المرحلة التالية تعتمد على العوامل نفسها ولكن بضغط أكبر. ارفع كل عامل حاسم إلى 3 من 4 على الأقل قبل أن تسرّع النمو.'],
+last:['There is no next stage. Guard against slow decisions and fear of risk, and keep testing new ideas.','لا توجد مرحلة تالية. احذر بطء القرار والخوف من المخاطرة، واستمر في تجربة أفكار جديدة.'],
+steady:['You chose to stay steady, which is a valid destination. If you later decide to grow, build these first:','اخترت الاستقرار، وهو خيار سليم. إذا قررت التوسع لاحقاً فابدأ ببناء:'],
+clear:['No urgent gap','لا توجد فجوة عاجلة'],cleart:['Everything that matters at this stage is at full strength. Use the time to prepare for the next one.','كل ما يهم في هذه المرحلة بكامل قوته. استغل الوقت في الاستعداد لما بعدها.'],
+copy:['Copy summary','انسخ الملخص'],copied:['Copied','تم النسخ'],edit:['Change answers','عدّل الإجابات'],again:['New assessment','تقييم جديد'],
+paper:['Enter the numbers from the paper map','أدخل أرقام الورقة'],qt:['Your five numbers','أرقامكما الخمسة'],qh:['Copy the number you agreed on at the end of each row.','انقلا الرقم المتفق عليه من آخر كل صف في الورقة.'],
+qw:['Enter all five numbers to see your stage.','أدخلا الأرقام الخمسة لتظهر المرحلة.'],qgo:['Find our priorities','اكتشفا أولوياتكما'],qn:['Eight or nine short questions, answered together.','ثمانية أو تسعة أسئلة قصيرة تجيبان عنها معاً.'],qs:['Success','النجاح'],
+sheet:['Copy your first three priorities onto the decision sheet.','انقلا أول ثلاث أولويات إلى ورقة القرار المطبوعة.'],
+team:['Play with a team (guess and reveal)','نلعب مع فريق (تخمين وكشف)'],
+bt:['Guesses and bets','التخمينات والرهانات'],bn:['Enter each player’s stage guess and their 10 coins. Leave unused players empty.','أدخل تخمين كل لاعب للمرحلة وعملاته العشر. اترك اللاعبين غير المشاركين فارغين.'],
+pn:['Name','الاسم'],pg:['Stage guess','تخمين المرحلة'],pick:['Choose','اختر'],left:['Coins left','العملات المتبقية'],pl:['Player','لاعب'],
+rev:['Start the reveal','ابدأ الكشف'],r0:['Ready to see where the business stands?','مستعدون لمعرفة أين تقف الشركة؟'],r1:['Reveal the stage','اكشف المرحلة'],r2:['Reveal the priority','اكشف الأولوية'],r3:['See the full result','اعرض النتيجة الكاملة'],
+gs:['guessed stage','خمّن المرحلة'],on:['coins on the top priority','عملات على الأولوية الأولى'],win:['Closest to the truth','الأقرب إلى الواقع'],talk:['Discuss: why did our guesses differ?','ناقشوا: لماذا اختلفت تخميناتنا؟'],replay:['Show the reveal again','أعد عرض الكشف'],
+e0:['Enter at least one player.','أدخل لاعباً واحداً على الأقل.'],e1:['needs a stage guess and exactly 10 coins.','يحتاج إلى تخمين مرحلة و10 عملات بالضبط.'],
+hist:['Saved assessments','التقييمات المحفوظة'],open:['Open','افتح'],del:['Delete','احذف'],sure:['Delete for good?','حذف نهائي؟'],noname:['Unnamed business','شركة بدون اسم'],
+foot:['Stages and factors follow Churchill and Lewis, "The Five Stages of Small Business Growth", Harvard Business Review, 1983. The questions, strength levels, actions and scoring were written for this tool. Priority = missing strength × importance at your stage, where critical counts double. This is a guide for discussion, not financial advice. Results you save, including names you enter, are stored by Athar and visible to its team.','المراحل والعوامل مأخوذة من مقال تشرشل ولويس "المراحل الخمس لنمو الشركات الصغيرة"، هارفارد بزنس ريفيو، 1983. أما الأسئلة ومستويات القوة والخطوات وطريقة الحساب فكُتبت لهذه الأداة. الأولوية = القوة الناقصة × أهمية العامل في مرحلتك، والعامل الحاسم يُحسب مضاعفاً. الأداة دليل للنقاش وليست استشارة مالية. النتائج المحفوظة، بما فيها الأسماء التي تكتبها، تُخزَّن لدى أثر ويطّلع عليها فريقها.']};
+const ST=[
+{n:['Existence','الوجود'],m:['You are proving that people will pay and that you can deliver.','أنت تثبت أن العملاء يدفعون وأنك قادر على التسليم.'],q:['Can we get enough customers and deliver well enough to become a real business?','هل نستطيع جذب عملاء كافين وخدمتهم جيداً لنصبح شركة قابلة للاستمرار؟'],r:['Start-up money runs out before enough customers accept the product.','نفاد رأس المال قبل أن يقبل عدد كافٍ من العملاء على المنتج.']},
+{n:['Survival','البقاء'],m:['The business works. Now income has to cover costs, month after month.','المشروع يعمل، والمطلوب الآن أن تغطي الإيرادات المصاريف شهراً بعد شهر.'],q:['Can we make enough cash to break even, replace what wears out, and fund some growth?','هل نولّد سيولة تكفي للتعادل واستبدال ما يتهالك وتمويل بعض النمو؟'],r:['Staying here for years on thin returns until the owner is worn out.','البقاء هنا سنوات بعائد ضعيف حتى يُستنزف صاحب المشروع.']},
+{n:['Success: steady','النجاح: استقرار'],m:['The business is healthy, and you want it to support your life without taking all of it.','الشركة سليمة مالياً، وتريدها أن تدعم حياتك دون أن تستهلكها.'],q:['Can the business stay profitable while I step back?','هل تظل الشركة رابحة وأنا أبتعد تدريجياً؟'],r:['Draining cash in good years, or missing a change in the market.','استنزاف السيولة في السنوات الجيدة، أو عدم ملاحظة تغير السوق.']},
+{n:['Success: growing','النجاح: توسع'],m:['The business is healthy, and you are gathering money and people to grow it.','الشركة سليمة مالياً، وأنت تجمع المال والكفاءات للتوسع.'],q:['Can we build managers and systems for growth while the core stays profitable?','هل نبني المديرين والأنظمة اللازمة للنمو مع بقاء النشاط الأساسي رابحاً؟'],r:['Growth outruns the cash that the core business produces.','أن يسبق النمو السيولة التي يولدها النشاط الأساسي.']},
+{n:['Take-off','الانطلاق'],m:['You are growing fast, and the business is getting too complex for one person to run.','تنمو بسرعة، والشركة أصبحت أعقد من أن يديرها شخص واحد.'],q:['Can I truly delegate, and will there be enough cash to pay for this growth?','هل أستطيع التفويض فعلاً، وهل تكفي السيولة لتمويل هذا النمو؟'],r:['Growing too fast and running out of cash, or an owner who cannot let go.','النمو أسرع من السيولة، أو مالك لا يستطيع ترك التفاصيل.']},
+{n:['Resource maturity','نضج الموارد'],m:['You have size, money and managers. The task is control without losing speed.','لديك الحجم والمال والمديرون. المهمة هي الرقابة دون فقدان السرعة.'],q:['Can we run professionally and still act like entrepreneurs?','هل نعمل باحتراف ونحتفظ بروح ريادة الأعمال؟'],r:['Ossification: slow decisions, no new ideas, and faster rivals.','الجمود: قرارات بطيئة، ولا أفكار جديدة، ومنافسون أسرع.']}];
+const NAMES=[['Existence','الوجود'],['Survival','البقاء'],['Success','النجاح'],['Take-off','الانطلاق'],['Maturity','النضج']];
+const SQ=[
+{s:['Your daily role','دورك اليومي'],q:['What do you really do in the business each day?','ما هو دورك اليومي الحقيقي في الشركة؟'],o:[['I do almost everything myself: selling, delivering, buying and collecting.','أقوم بكل شيء تقريباً بنفسي: المبيعات والتنفيذ والمشتريات والتحصيل.'],['I supervise everything myself and follow staff details step by step.','أشرف على كل شيء بنفسي وأتابع تفاصيل الموظفين خطوة بخطوة.'],['Managers run the daily work. I plan, or I enjoy the profits.','لدي مسؤولون يديرون العمل اليومي، وأنا متفرغ للتخطيط أو الاستمتاع بالأرباح.'],['I have delegated to senior managers and focus on expansion and new opportunities.','فوضت السلطات لمديرين تنفيذيين وأركز على التوسع والفرص الجديدة.'],['I am out of operations. I only guide and govern, for example through a board.','ابتعدت تماماً عن التشغيل، ودوري هو التوجيه والحوكمة من خلال مجلس الإدارة.']]},
+{s:['Your team','فريقك'],q:['How is your team organized?','كيف يُدار فريق العمل لديك؟'],o:[['No team, or freelancers and helpers when needed.','لا يوجد فريق، أو أستعين بمستقلين ومساعدين حسب الحاجة.'],['A few employees, and everyone comes to me for everything.','عدد قليل من الموظفين، والجميع يرجع إليّ في كل صغيرة وكبيرة.'],['Department heads, such as sales or operations, now carry part of the work.','بدأ رؤساء أقسام، مثل المبيعات والتشغيل، يحملون عني جزءاً من العمل.'],['A full layer of experienced managers with real authority over departments.','طبقة كاملة من المديرين ذوي الخبرة بصلاحيات كاملة لإدارة الأقسام.'],['A corporate structure with separate divisions and a professional board.','شركة مؤسسية بها قطاعات مستقلة ومجلس إدارة محترف.']]},
+{s:['How work runs','سير العمل'],q:['How do operations and policies work?','كيف تسير العمليات والسياسات داخل الشركة؟'],o:[['Nothing is written. We decide day by day.','لا توجد سياسات مكتوبة، ونأخذ القرارات يوماً بيوم.'],['We track cash and stock simply, but most work steps are not written.','لدينا تتبع بسيط للنقدية والمخزون، لكن معظم خطوات العمل غير مكتوبة.'],['We have written procedures and a budget that we follow.','لدينا إجراءات عمل مكتوبة وميزانية نلتزم بها.'],['Connected digital systems, and performance measures for each department.','أنظمة رقمية متكاملة ومؤشرات أداء لكل قسم.'],['Extensive control and strategic planning systems across the company.','أنظمة رقابة وتخطيط استراتيجي متطورة على مستوى الشركة كلها.']]},
+{s:['Your finances','وضعك المالي'],q:['How would you describe your finances today?','كيف تصف الوضع المالي للشركة اليوم؟'],o:[['We are burning cash, or always looking for money for the coming months.','نحرق سيولة أو نبحث باستمرار عن مصاريف الشهور القادمة.'],['We cover our costs and break even, but cash is tight and profit is small.','نغطي مصاريفنا ونحقق التعادل، لكن السيولة مضغوطة والأرباح بسيطة.'],['Good, stable profits and a cash reserve.','أرباح جيدة ومستقرة ولدينا احتياطي نقدي.'],['Fast growth keeps demanding large amounts of cash.','نحتاج سيولة ضخمة مستمرة لتمويل النمو السريع.'],['Large reserves that can fund any new investment.','احتياطيات ضخمة تمول أي استثمار جديد.']]},
+{s:['Your main goal','هدفك الأساسي'],q:['What are you most focused on right now?','ما هو شغلك الشاغل في الوقت الحالي؟'],o:[['Making sure people want the product and finding customers who pay.','التأكد أن الناس تريد المنتج أو الخدمة وإيجاد عملاء يدفعون.'],['Securing steady monthly cash so the business survives.','تأمين تدفق نقدي شهري ثابت يضمن بقاء المشروع.'],['Protecting the profits, or gathering resources to expand.','تثبيت الأرباح، أو جمع الموارد للتوسع.'],['Expanding fast and growing market share.','التوسع السريع وزيادة حصتنا في السوق.'],['Staying innovative and avoiding slow decisions.','الحفاظ على الابتكار وتجنب بطء القرار والجمود.']]}];
+const FORK={q:['Your business looks successful. What do you want from it next?','شركتك تبدو ناجحة. ماذا تريد منها بعد ذلك؟'],o:[['Keep it steady and profitable, and free up my time.','أن تبقى مستقرة ورابحة وأن أوفر وقتي.'],['Use it as a platform to grow, and accept the risk.','أن أجعلها قاعدة للتوسع وأتحمل المخاطرة.']]};
+// Importance per stage: 1, 2, 3 steady, 3 growing, 4, 5. 2 = critical, 1 = important, 0 = can wait
+const F=[
+{k:'cash',w:[2,2,1,2,2,1],n:['Cash','السيولة'],y:['Cash decides how long you can keep going and how much growth you can afford.','السيولة تحدد كم تستطيع أن تستمر وكم من النمو تستطيع تحمله.'],q:['How well do you control your cash?','ما مدى سيطرتك على السيولة؟'],o:[['I do not know how many weeks our cash will last.','لا أعرف كم أسبوعاً ستكفي السيولة.'],['I know, but it covers less than 3 months.','أعرف، لكنها تكفي أقل من 3 أشهر.'],['We have at least 3 months of costs and a forecast we update.','لدينا ما يغطي 3 أشهر على الأقل وتوقعات نقدية نحدّثها.'],['Our forecast is fully funded, including planned growth and bad months.','توقعاتنا ممولة بالكامل، بما فيها النمو المخطط والشهور الصعبة.']],a:[[['List all money due in and out, week by week, for the next 13 weeks.','اكتب كل المبالغ الداخلة والخارجة أسبوعاً بأسبوع لمدة 13 أسبوعاً.'],['Check the bank balance against that list every week.','قارن رصيد البنك بهذه القائمة كل أسبوع.']],[['Collect the oldest unpaid invoices first, and ask for deposits on new orders.','حصّل أقدم الفواتير المتأخرة أولاً واطلب مقدماً على الطلبات الجديدة.'],['Cut or delay the three costs that bring in no sales.','أوقف أو أجّل ثلاثة مصاريف لا تجلب مبيعات.']],[['Add your growth plans and one bad quarter to the forecast.','أضف خطط النمو وربع سنة صعباً إلى التوقعات النقدية.'],['Agree on a credit line or investor terms before you need the money.','اتفق على حد ائتماني أو شروط مستثمر قبل أن تحتاج المال.']]]},
+{k:'biz',w:[2,2,1,1,1,1],n:['Customers and market position','العملاء ومكانتك في السوق'],y:['Early on, losing one customer or supplier can sink the business. Loyal customers are what make it real.','في البداية قد يُسقط فقدان عميل أو مورد واحد المشروع. العملاء الدائمون هم أساس الشركة.'],q:['How solid are your customers and suppliers?','ما مدى قوة علاقاتك بالعملاء والموردين؟'],o:[['Sales depend on luck or on one customer.','المبيعات تعتمد على الحظ أو على عميل واحد.'],['Some customers return, but losing one customer or supplier would hurt badly.','بعض العملاء يعودون، لكن فقدان عميل أو مورد واحد سيؤذينا بشدة.'],['Customers return and refer others, and no single one is too big to lose.','العملاء يعودون ويرشحوننا، ولا يوجد عميل لا نتحمل فقدانه.'],['We are known for something specific and are winning market share.','نحن معروفون بشيء محدد ونكسب حصة في السوق.']],a:[[['Talk to 10 paying or likely customers about why they buy, or why not.','تحدث مع 10 عملاء حاليين أو محتملين عن سبب الشراء أو عدمه.'],['Pick one customer type and one sales channel, and work it every week.','اختر نوعاً واحداً من العملاء وقناة بيع واحدة واعمل عليهما كل أسبوع.']],[['Work out what share of sales comes from your top 3 customers.','احسب نسبة المبيعات القادمة من أكبر 3 عملاء.'],['Line up a second supplier for your most important input.','جهّز مورداً بديلاً لأهم مدخلاتك.']],[['Ask your best customers what they would miss most if you closed.','اسأل أفضل عملائك عما سيفتقدونه لو أغلقت.'],['Put that answer at the front of your sales message.','اجعل هذه الإجابة في مقدمة رسالتك البيعية.']]]},
+{k:'doing',w:[2,2,1,1,0,0],n:['Your hands-on skills','مهاراتك العملية'],y:['A young business lives on the owner’s own ability to sell and deliver.','المشروع الناشئ يعيش على قدرة صاحبه على البيع والتنفيذ بنفسه.'],q:['How well can you do the core work yourself: selling and delivering?','ما مدى إتقانك للعمل الأساسي بنفسك: البيع والتنفيذ؟'],o:[['I am missing a key skill, such as selling or producing.','تنقصني مهارة أساسية مثل البيع أو الإنتاج.'],['I can do it, but results are uneven.','أستطيع، لكن النتائج متفاوتة.'],['I can sell and deliver reliably.','أبيع وأنفذ بجودة ثابتة.'],['I do it well, and I have taught others to do it.','أتقنه وعلّمت غيري كيف يقوم به.']],a:[[['Name the missing skill, then learn it or find a partner who has it.','حدد المهارة الناقصة ثم تعلمها أو ابحث عن شريك يمتلكها.'],['Practice it on real customers every week.','مارسها مع عملاء حقيقيين كل أسبوع.']],[['Review your last 10 jobs or sales, and find what went wrong most often.','راجع آخر 10 طلبات أو عمليات بيع وحدد أكثر خطأ متكرر.'],['Write a one-page checklist that prevents it.','اكتب قائمة مراجعة من صفحة واحدة تمنعه.']],[['Write down how you do your best work.','وثّق كيف تنجز أفضل أعمالك.'],['Have someone else do it while you watch.','دع شخصاً آخر ينفذه وأنت تراقب.']]]},
+{k:'goals',w:[2,0,2,2,2,1],n:['Your personal goals','أهدافك الشخصية'],y:['The business will ask for your time, money and energy. Trouble starts when that conflicts with the life you want.','الشركة ستطلب وقتك ومالك وطاقتك، وتبدأ المشكلات عندما يتعارض ذلك مع الحياة التي تريدها.'],q:['How well do your personal goals and the business fit together?','ما مدى توافق أهدافك الشخصية مع الشركة؟'],o:[['I have not decided what I want from the business.','لم أقرر ما الذي أريده من الشركة.'],['I have an idea, but it conflicts with the time or money it needs.','لدي فكرة، لكنها تتعارض مع الوقت أو المال المطلوب.'],['My goal is clear, and my family or partners agree with it.','هدفي واضح وعائلتي أو شركائي موافقون عليه.'],['My goal is written, and the business plan is built from it.','هدفي مكتوب وخطة الشركة مبنية عليه.']],a:[[['Write what you want in 3 years: income, hours, ownership and risk.','اكتب ما تريده بعد 3 سنوات: الدخل والساعات والملكية والمخاطرة.'],['Choose one path: steady, grow or sell.','اختر مساراً واحداً: استقرار أو توسع أو بيع.']],[['Set the most money and hours you will put in this year.','حدد أقصى مال وساعات ستضعها هذا العام.'],['Discuss those limits with your family and partners.','ناقش هذه الحدود مع عائلتك وشركائك.']],[['Write the goal on one page.','اكتب الهدف في صفحة واحدة.'],['Change this year’s plan wherever it does not serve that goal.','عدّل خطة هذا العام حيثما لا تخدم الهدف.']]]},
+{k:'deleg',w:[0,1,1,2,2,2],n:['Delegating','التفويض'],y:['Many owners bring a business to success and then stall it, because every decision still waits for them.','كثير من الملاك يصلون بالشركة إلى النجاح ثم يعطلونها لأن كل قرار ما زال ينتظرهم.'],q:['How well do you delegate?','ما مدى قدرتك على التفويض؟'],o:[['Every decision waits for me.','كل قرار ينتظرني.'],['I hand over tasks, but often take them back.','أسلّم المهام لكن كثيراً ما أستردها.'],['Others decide within agreed limits, and I check the results.','الآخرون يقررون ضمن حدود متفق عليها وأنا أراجع النتائج.'],['The business can run for a month without me.','تستطيع الشركة العمل شهراً بدوني.']],a:[[['Log every decision you make for one week.','سجّل كل قرار تتخذه لمدة أسبوع.'],['Hand over the five most repeated ones, with a spending limit.','فوّض أكثر خمسة قرارات تكراراً مع حد أقصى للإنفاق.']],[['For each area, write who decides, the limit, and the result you expect.','اكتب لكل مجال من يقرر وما الحد وما النتيجة المتوقعة.'],['Review results weekly, and let small mistakes happen.','راجع النتائج أسبوعياً واسمح بالأخطاء الصغيرة.']],[['Take two weeks away and note what breaks.','ابتعد أسبوعين وسجّل ما يتعطل.'],['Give each problem you find a permanent owner.','عيّن مسؤولاً دائماً عن كل مشكلة تظهر.']]]},
+{k:'people',w:[0,1,1,2,2,2],n:['People','الكفاءات'],y:['Growth needs managers hired for the company you are becoming, and before you urgently need them.','النمو يحتاج مديرين يناسبون الشركة التي تتجه إليها، وقبل أن تحتاجهم بشكل عاجل.'],q:['Do you have the right people in key roles?','هل لديك الأشخاص المناسبون في الأدوار الأساسية؟'],o:[['Key roles are empty or filled by the wrong people.','أدوار أساسية شاغرة أو يشغلها أشخاص غير مناسبين.'],['The people are good, but if one leaves the work stops.','الأشخاص جيدون، لكن إذا رحل أحدهم توقف العمل.'],['Every key role has a capable person and a backup.','لكل دور أساسي شخص كفء وبديل له.'],['We already have people who can run a bigger company.','لدينا بالفعل من يستطيع إدارة شركة أكبر.']],a:[[['Pick the one role whose absence costs you the most.','حدد الدور الذي يكلفك غيابه أكثر من غيره.'],['Write the results you expect from it, then hire or move someone into it.','اكتب النتائج المتوقعة منه ثم وظّف أو انقل شخصاً إليه.']],[['Name a backup for each key person.','حدد بديلاً لكل شخص أساسي.'],['Have each pair swap work for one day a week.','اجعل كل اثنين يتبادلان العمل يوماً في الأسبوع.']],[['Draw the team you need in 2 years, and mark the gaps.','ارسم الفريق المطلوب بعد عامين وحدد الفجوات.'],['Start hiring or training for the first gap now.','ابدأ التوظيف أو التدريب لأول فجوة الآن.']]]},
+{k:'systems',w:[0,1,1,2,2,2],n:['Systems and controls','الأنظمة والرقابة'],y:['Without reliable numbers and written procedures, a growing business cannot be controlled.','بدون أرقام موثوقة وإجراءات مكتوبة لا يمكن السيطرة على شركة تنمو.'],q:['How reliable are your records, procedures and reports?','ما مدى موثوقية السجلات والإجراءات والتقارير لديك؟'],o:[['Most information is in people’s heads.','معظم المعلومات في عقول الأشخاص.'],['We keep records, but they are late or not reliable.','لدينا سجلات لكنها متأخرة أو غير دقيقة.'],['Monthly numbers arrive on time, and core work is written down.','الأرقام الشهرية تصل في موعدها والعمل الأساسي موثق.'],['Budgets and performance measures drive our decisions.','الميزانيات ومؤشرات الأداء توجه قراراتنا.']],a:[[['Record every sale and expense daily in one place.','سجّل كل عملية بيع ومصروف يومياً في مكان واحد.'],['Write the steps of your three most repeated tasks.','اكتب خطوات أكثر ثلاث مهام تكراراً.']],[['Set a fixed monthly date for closing the books.','حدد موعداً شهرياً ثابتاً لإقفال الحسابات.'],['Make one person responsible for accurate numbers.','اجعل شخصاً واحداً مسؤولاً عن دقة الأرقام.']],[['Choose up to five measures for each department.','اختر خمسة مؤشرات كحد أقصى لكل قسم.'],['Hold a monthly budget-versus-actual meeting.','اعقد اجتماعاً شهرياً لمقارنة الميزانية بالفعلي.']]]},
+{k:'strat',w:[1,0,1,2,2,2],n:['Planning ahead','التخطيط للمستقبل'],y:['Fast growth punishes guesswork. Someone has to match the company’s strengths to where it is going.','النمو السريع يعاقب التخمين. لا بد من مواءمة نقاط قوة الشركة مع اتجاهها.'],q:['How far ahead do you plan?','إلى أي مدى تخطط للمستقبل؟'],o:[['Day by day.','يوماً بيوم.'],['I think ahead, but nothing is written.','أفكر في المستقبل لكن لا شيء مكتوب.'],['We have a one-year plan with a few clear priorities.','لدينا خطة لسنة بأولويات قليلة وواضحة.'],['We plan three years ahead and adjust every quarter with the managers.','نخطط لثلاث سنوات ونراجع كل ربع سنة مع المديرين.']],a:[[['Block two hours a week with no daily work.','خصص ساعتين أسبوعياً بعيداً عن العمل اليومي.'],['List your three biggest opportunities and threats.','اكتب أهم ثلاث فرص وثلاثة تهديدات.']],[['Write a one-page plan with three priorities for the year.','اكتب خطة من صفحة واحدة بثلاث أولويات للسنة.'],['Give each one a number, a date and an owner.','ضع لكل أولوية رقماً وموعداً ومسؤولاً.']],[['Build a three-year view with your managers.','ضع رؤية لثلاث سنوات مع مديريك.'],['Fix quarterly dates to review it and stop what is not working.','حدد مواعيد ربع سنوية لمراجعتها وإيقاف ما لا ينجح.']]]}];
+
+let L=1,S={view:'quiz',i:0,a:{},co:'',id:null},recs=[];
+// Athar Workspace (Supabase). The publishable key is public by design; visitors can only call the two stage_* functions.
+const SB='https://chbpjkkdvxdflminonnh.supabase.co',KEY='sb_publishable_cRSC_YRLR9TmWLhIV6BFUw_s3ib0nIC';
+async function rpc(fn,body){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status)}
+const payload=r=>{const z=assess(r.a);return{id:r.id,company_name:r.co.slice(0,60),stage:z.s+1,top_factor:z.pri[0]?.f.k??null,answers:r.a,done:r.done,players:game(r).map(p=>({seat:p.l+1,name:p.n.slice(0,40),stage_guess:p.s+1,coins:p.c}))}};
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const t=p=>p[L],u=k=>t(UI[k]);
+
+function stageOf(a){
+  const v=[0,1,2,3,4].map(i=>a['s'+i]);if(v.some(x=>x==null))return null;
+  const n=[0,0,0,0,0];v.forEach(x=>n[x]++);const mx=Math.max(...n),med=[...v].sort((x,y)=>x-y)[2];
+  const s=[0,1,2,3,4].filter(x=>n[x]===mx).sort((x,y)=>Math.abs(x-med)-Math.abs(y-med)||x-y)[0];
+  return{s,n,v,ix:s<2?s:s===2?(a.f===1?3:2):s+1};
+}
+function assess(a){
+  const g=stageOf(a);
+  const fs=F.map((f,i)=>({f,i,lv:a[f.k],w:f.w[g.ix],sc:(3-a[f.k])*f.w[g.ix]})).sort((x,y)=>y.sc-x.sc||y.w-x.w||x.lv-y.lv||x.i-y.i);
+  const nx=g.ix===5?null:g.ix===2?3:g.ix===3?4:g.ix+1;
+  return{...g,fs,pri:fs.filter(x=>x.sc>0).slice(0,3),nx:nx===null?null:F.filter(f=>f.w[nx]>f.w[g.ix])};
+}
+function flow(){const q=SQ.map((x,i)=>({...x,k:'s'+i,p:'p1'}));const g=stageOf(S.a);if(g&&g.s===2)q.push({...FORK,k:'f',p:'p1'});return q.concat(F.map(x=>({...x,p:'p2'})))}
+const steps=(on,n)=>NAMES.map((x,i)=>`<div class="${i===on?'on':''}" style="height:${32+i*17}%"><b>${n?n[i]:i+1}</b><span>${t(x)}</span></div>`).join('');
+
+const qn=(q,i)=>q[i].k==='f'?(L?'5ب':'5b'):i+1-(q[5].k==='f'&&i>5?1:0);
+function quiz(focus){
+  const q=flow();S.i=Math.min(S.i,q.length-1);const c=q[S.i];
+  $('count').textContent=`${u(c.p)}: ${qn(q,S.i)} ${u('of')} 13`;$('bar').style.width=S.i/q.length*100+'%';
+  $('q').textContent=t(c.q);
+  $('opts').innerHTML=c.o.map((o,i)=>`<button class="opt" data-o="${i}" aria-pressed="${S.a[c.k]===i}"><b>${i+1}.</b> ${t(o)}</button>`).join('');
+  $('steps1').innerHTML=steps(S.g?-1:stageOf(S.a)?.s??-1);
+  $('back').textContent=u('back');$('back').disabled=!S.i;
+  $('next').textContent=S.i===q.length-1?u('see'):u('next');$('next').disabled=S.a[c.k]==null;
+  if(focus)$('q').focus({preventScroll:true});
+}
+function go(){
+  const q=flow();if(S.a[q[S.i].k]==null)return;
+  if(S.i<q.length-1){S.i++;quiz(1);if($('q').getBoundingClientRect().top<0)$('quiz').scrollIntoView();return}
+  const miss=q.findIndex(x=>S.a[x.k]==null);if(miss>=0){S.i=miss;return quiz(1)}
+  if(S.g){S.view='bets';draw();scrollTo(0,0);return}
+  finish();
+}
+function finish(){
+  const old=recs.find(r=>r.id===S.id);
+  const r={id:S.id||crypto.randomUUID(),co:S.co.trim(),at:old?old.at:Date.now(),a:{...S.a},done:old?old.done:{}};
+  if(S.g)r.g=players().map(p=>({l:p.l,n:p.n.trim(),s:p.s,c:{...p.c}}));
+  S.id=r.id;S.view=S.g?'reveal':'result';S.rs=0;S.demo=0;save(r);draw();scrollTo(0,0);
+}
+const LET=[['A','أ'],['B','ب'],['C','ج'],['D','د']];
+const blank=()=>[0,1,2,3].map(l=>({l,n:'',s:null,c:{}}));
+const sum=p=>F.reduce((n,f)=>n+(+p.c[f.k]||0),0);
+const players=()=>(S.gm||[]).filter(p=>p.s!=null||sum(p)||p.n.trim());
+const pname=p=>p.n||`${u('pl')} ${t(LET[p.l])}`;
+const game=r=>Array.isArray(r?.g)?r.g.filter(p=>p&&LET[p.l]&&typeof p.n==='string'&&NAMES[p.s]&&p.c):[];
+function quick(){
+  const g=stageOf(S.a),s=g&&ST[g.ix];
+  $('quick').innerHTML=`<div class="wrap"><div class="read" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><div class="big"><h2 style="font-size:clamp(28px,4vw,40px)">${u('qt')}</h2><p style="margin-bottom:16px">${u('qh')}</p>${SQ.map((q,i)=>`<div class="qr"><strong>${i+1}. ${t(q.s)}</strong><div class="nb" role="group" aria-label="${t(q.s)}">${[0,1,2,3,4].map(v=>`<button id="qb${i}${v}" data-q="${i}" data-v="${v}" aria-pressed="${S.a['s'+i]===v}">${v+1}</button>`).join('')}</div></div>`).join('')}<div class="row" style="margin-top:16px"><button data-x="back">${u('back')}</button></div></div>
+  <div class="stairs"><div class="steps">${steps(g?g.s:-1)}</div><div aria-live="polite">${g?`<p>${u('stage')} ${g.s+1}</p><h2 style="font-size:36px;margin:2px 0 10px">${g.s===2&&S.a.f==null?u('qs'):t(s.n)}</h2>${g.s===2&&S.a.f==null?`<p>${t(FORK.q)}</p>`:`<p>${t(s.m)}</p><p style="margin-top:10px"><b>${u('kq')}</b><br>${t(s.q)}</p><p style="margin-top:10px"><b>${u('risk')}</b><br>${t(s.r)}</p>`}<p style="margin:16px 0 8px">${u('qn')}</p><button data-x="go" style="background:#d9251a;border-color:#d9251a;font-weight:600">${u('qgo')}</button>`:`<p>${u('qw')}</p>`}</div></div></div></div>`;
+}
+function bets(){
+  S.gm=S.gm||blank();
+  $('bets').innerHTML=`<h2>${u('bt')}</h2><p style="margin-top:6px">${u('bn')}</p>${S.gm.map((p,i)=>`<div class="pl"><h3 style="margin-bottom:10px">${u('pl')} ${t(LET[i])}</h3><div class="row"><label>${u('pn')}<input id="n${i}" data-p="${i}" data-n maxlength="40" value="${esc(p.n)}"></label><label>${u('pg')}<select id="g${i}" data-p="${i}" data-g><option value="">${u('pick')}</option>${NAMES.map((x,j)=>`<option value="${j}" ${p.s===j?'selected':''}>${j+1}. ${t(x)}</option>`).join('')}</select></label></div><div class="coins">${F.map(f=>`<label>${t(f.n)}<input id="k${i}${f.k}" type="number" inputmode="numeric" min="0" max="10" step="1" data-p="${i}" data-k="${f.k}" value="${p.c[f.k]||''}"></label>`).join('')}</div><p style="margin-top:10px">${u('left')}: <b id="left${i}">${10-sum(p)}</b></p></div>`).join('')}<p id="berr" role="alert" style="color:var(--red);font-weight:600;margin:14px 0"></p><div class="row" style="padding-bottom:40px"><button data-x="back">${u('back')}</button><button class="main" data-x="go">${u('rev')}</button></div>`;
+}
+function reveal(){
+  const r=recs.find(x=>x.id===S.id);if(!r){S.view='quiz';return draw()}
+  const z=assess(r.a),n=S.rs||0,top=z.pri[0],s=ST[z.ix];
+  const ps=game(r).map(p=>{const d=Math.abs(p.s-z.s),c=top?+p.c[top.f.k]||0:0;return{p,c,pt:(n>0?(d===0?5:d===1?2:0):0)+(n>1?c:0)}}).sort((a,b)=>n?b.pt-a.pt||a.p.l-b.p.l:a.p.l-b.p.l),mx=Math.max(0,...ps.map(x=>x.pt));
+  $('reveal').innerHTML=`<div class="wrap"><div class="read"><div class="big"><p class="soft">${esc(nm(r))}</p>${n?`<p style="margin-top:14px">${u('stage')} ${z.s+1}</p><h2>${t(s.n)}</h2><p>${t(s.m)}</p><p><b>${u('talk')}</b></p>`:`<h2 style="font-size:clamp(28px,4vw,42px)">${u('r0')}</h2>`}</div><div class="stairs"><div class="steps" style="height:300px">${steps(n?z.s:-1)}</div></div></div></div>
+  ${n>1?`<div class="top"><div class="wrap band"><p>${u('topp')}</p><h2>${top?t(top.f.n):u('clear')}</h2><p>${top?t(top.f.y):u('cleart')}</p></div></div>`:''}
+  <div class="wrap band">${ps.map(x=>`<div class="sc ${n>1&&mx&&x.pt===mx?'w':''}"><b>${esc(pname(x.p))}</b><p>${u('gs')} ${x.p.s+1} (${t(NAMES[x.p.s])})${n>1&&top?` · ${x.c} ${u('on')}`:''}${n>1&&mx&&x.pt===mx?`<br><b>${u('win')}</b>`:''}</p><b>${n?x.pt:''}</b></div>`).join('')}
+  <div class="row" style="margin-top:22px"><button class="main" data-x="step">${u(['r1','r2','r3'][n])}</button></div></div>`;
+}
+const acts=(x,done)=>x.f.a[x.lv].map((p,i)=>{const k=x.f.k+x.lv+i;return`<label class="act"><input type="checkbox" id="c-${k}" data-c="${k}" ${done[k]?'checked':''}><span>${t(p)}</span></label>`}).join('');
+const cur=()=>S.demo?{co:t(['Nile Print Shop','مطبعة النيل']),a:DEMO,done:S.dd||(S.dd={}),at:Date.now()}:recs.find(r=>r.id===S.id);
+const DEMO={s0:1,s1:1,s2:1,s3:1,s4:3,cash:1,biz:2,doing:2,goals:1,deleg:0,people:1,systems:0,strat:0};
+const nm=r=>r.co||u('noname'),dt=x=>new Date(x).toLocaleDateString(L?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+function result(){
+  const r=cur();if(!r){S.view='quiz';return draw()}
+  const z=assess(r.a),s=ST[z.ix],p=z.pri[0],prev=S.demo||!r.co?null:recs.filter(x=>x.id!==r.id&&x.co.toLowerCase()===r.co.toLowerCase()&&x.at<r.at).sort((x,y)=>y.at-x.at)[0];
+  const off=z.v.map((v,i)=>[v,i]).filter(([v])=>Math.abs(v-z.s)>1);
+  $('result').innerHTML=`<div class="wrap"><div class="read"><div class="big">
+  <p class="soft">${esc(nm(r))} · ${dt(r.at)}</p>${S.demo?`<p>${u('ex')}</p>`:''}
+  <p style="margin-top:14px">${u('stage')} ${z.s+1}</p><h2 id="rh" tabindex="-1">${t(s.n)}</h2><p>${t(s.m)}</p>
+  <p><b>${u('kq')}</b><br>${t(s.q)}</p><p><b>${u('risk')}</b><br>${t(s.r)}</p></div>
+  <div class="stairs"><p>${u('votes')}</p><div class="steps" style="height:300px">${steps(z.s,z.n)}</div></div></div>
+  ${off.length?`<div class="note"><h3>${u('mixed')}</h3><p>${u('mixn')}</p><ul>${off.map(([v,i])=>`<li>${t(SQ[i].s)} ${u('looks')} ${v+1} (${t(NAMES[v])})</li>`).join('')}</ul></div>`:''}</div>
+  <div class="top"><div class="wrap band">${p?`<p>${u('topp')}</p><h2>${t(p.f.n)}</h2><div class="two"><div><p><b>${u('why')}</b><br>${t(p.f.y)}</p><p style="margin:12px 0 20px">${t(UI.im[p.w])}. ${t(p.f.o[p.lv])}</p><p>${u('done')}</p><p class="goal">${t(p.f.o[Math.max(p.lv+1,2)])}</p></div><div><h3 style="margin-bottom:12px">${u('do30')}</h3>${acts(p,r.done)}</div></div>`:`<h2>${u('clear')}</h2><p>${u('cleart')}</p>`}</div></div>
+  <div class="wrap">${z.pri.length>1?`<div class="band"><h2>${u('then')}</h2><p style="margin:6px 0 20px">${u('sheet')}</p><div class="two">${z.pri.slice(1).map(x=>`<div><h3 style="margin-bottom:10px">${t(x.f.n)}</h3>${acts(x,r.done)}</div>`).join('')}</div></div>`:''}
+  <div class="band" style="padding-top:${z.pri.length>1?0:''}"><h2>${u('map')}</h2><p class="soft" style="margin:6px 0 14px">${u('mapn')}</p>${z.fs.map(x=>`<div class="fac ${x===p?'t':''}"><strong>${t(x.f.n)}</strong><div class="lv" role="img" aria-label="${x.lv+1}/4">${[0,1,2,3].map(i=>`<i class="${i<=x.lv?'f':''}"></i>`).join('')}</div><p>${t(x.f.o[x.lv])}</p><div>${t(UI.im[x.w])}${prev&&prev.a[x.f.k]!=null?`<small>${u('was')}: ${prev.a[x.f.k]+1}/4</small>`:''}</div></div>`).join('')}
+  <div class="note"><h3>${u('nextup')}</h3><p>${!z.nx?u('last'):!z.nx.length?u('same'):u(z.ix===2?'steady':'nextn')}</p>${z.nx?.length?`<ul>${z.nx.map(f=>`<li>${t(f.n)}</li>`).join('')}</ul>`:''}</div>
+  <div class="row" style="margin-top:24px"><button class="main" data-b="again">${u('again')}</button>${S.demo?'':`<button data-b="edit">${u('edit')}</button>`}<button data-b="copy">${u('copy')}</button>${!S.demo&&game(r).length?`<button data-b="replay">${u('replay')}</button>`:''}</div><div id="cp"></div></div></div>`;
+}
+function summary(){
+  const r=cur(),z=assess(r.a);
+  return[`${nm(r)}, ${dt(r.at)}`,`${u('stage')} ${z.s+1}: ${t(ST[z.ix].n)}`,t(ST[z.ix].m),'',...z.pri.flatMap((x,i)=>[`${i?u('then'):u('topp')}: ${t(x.f.n)}`,...x.f.a[x.lv].map(p=>'- '+t(p)),`${u('done')}: ${t(x.f.o[Math.max(x.lv+1,2)])}`,'']),u('map'),...z.fs.map(x=>`- ${t(x.f.n)}: ${x.lv+1}/4 (${t(UI.im[x.w])})`)].join('\n');
+}
+function hist(){
+  $('history').hidden=!recs.length||S.view==='bets'||S.view==='reveal'||(S.view==='quiz'&&!!S.g);$('hh').textContent=u('hist');
+  $('hl').innerHTML=[...recs].sort((a,b)=>b.at-a.at).map(r=>{const z=assess(r.a);return`<div class="hist"><div><strong>${esc(nm(r))}</strong> <span class="soft">${dt(r.at)}</span><br>${u('stage')} ${z.s+1}: ${t(ST[z.ix].n)}${z.pri[0]?` · ${u('topp')}: ${t(z.pri[0].f.n)}`:''}</div><div class="row"><button data-open="${esc(r.id)}">${u('open')}</button><button data-del="${esc(r.id)}">${u('del')}</button></div></div>`}).join('');
+}
+function draw(){
+  document.documentElement.lang=L?'ar':'en';document.documentElement.dir=L?'rtl':'ltr';
+  $('lang').textContent=L?'English':'العربية';$('lang').lang=L?'en':'ar';
+  $('title').textContent=u('title');$('lco').textContent=u('co');$('intro').textContent=u('intro');$('demo').textContent=u('demo');$('paper').textContent=u('paper');$('foot').textContent=u('foot');
+  if($('company').value!==S.co)$('company').value=S.co;
+  $('lteam').textContent=u('team');$('team').checked=!!S.g;
+  for(const v of['quiz','quick','bets','reveal','result'])$(v).hidden=S.view!==v;
+  ({quiz,quick,bets,reveal,result})[S.view]();hist();
+}
+const ok=r=>{try{return r&&typeof r.id==='string'&&typeof r.co==='string'&&r.done&&!!assess(r.a)&&F.every(f=>r.a[f.k]>=0&&r.a[f.k]<4)}catch{return false}};
+// One save at a time per record; the newest version goes last
+const busy={};
+async function push(r){
+  if(busy[r.id]){busy[r.id]=2;return}busy[r.id]=1;
+  try{await rpc('stage_save_assessment',{p:payload(r)});const again=busy[r.id]===2;delete busy[r.id];const c=recs.find(x=>x.id===r.id);if(!c){await rpc('stage_delete_assessment',{p_id:r.id});return}if(again)return push(c);c.s=1;LS.set('bsf-recs',recs)}catch{delete busy[r.id]}
+}
+function save(r){delete r.s;recs=recs.filter(x=>x.id!==r.id).concat(r);LS.set('bsf-recs',recs);push(r)}
+
+$('lang').onclick=()=>{L=1-L;LS.set('bsf-lang2',L);draw()};
+$('company').oninput=e=>{S.co=e.target.value};
+$('paper').onclick=()=>{S.g=false;S.view='quick';draw();scrollTo(0,0)};
+$('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.q!=null){S.a['s'+d.q]=+d.v;quick();$(b.id).focus({preventScroll:true})}
+  else{S.view='quiz';S.i=d.x==='go'?5:0;draw();scrollTo(0,0)}};
+$('team').onchange=e=>{S.g=e.target.checked;quiz();hist()};
+$('bets').oninput=e=>{const d=e.target.dataset,p=S.gm[d.p];if(!p)return;
+  if('n' in d)p.n=e.target.value;else if('g' in d)p.s=e.target.value===''?null:+e.target.value;
+  else{p.c[d.k]=Math.min(10,Math.max(0,Math.floor(+e.target.value||0)));$('left'+d.p).textContent=10-sum(p)}};
+$('bets').onclick=e=>{const x=e.target.dataset.x;if(x==='back'){S.view='quiz';draw()}
+  if(x==='go'){const ps=players(),bad=ps.find(p=>p.s==null||sum(p)!==10);$('berr').textContent=!ps.length?u('e0'):bad?`${pname(bad)} ${u('e1')}`:'';if(ps.length&&!bad)finish()}};
+$('reveal').onclick=e=>{if(e.target.dataset.x!=='step')return;S.rs=(S.rs||0)+1;if(S.rs>2){S.view='result';S.rs=0}draw();scrollTo(0,0)};
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=flow()[S.i].k;S.a[k]=+b.dataset.o;if(S.i===flow().length-1)quiz();else go()};
+$('next').onclick=go;$('back').onclick=()=>{if(S.i){S.i--;quiz(1)}};
+$('demo').onclick=()=>{S.demo=1;S.view='result';draw();scrollTo(0,0)};
+$('result').onchange=e=>{const k=e.target.dataset.c;if(!k)return;const r=cur();r.done={...r.done};e.target.checked?r.done[k]=1:delete r.done[k];if(S.demo)S.dd=r.done;else save(r)};
+$('result').onclick=async e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+  if(k==='copy'){const s=summary();try{await navigator.clipboard.writeText(s);b.textContent=u('copied');setTimeout(()=>b.textContent=u('copy'),1800)}catch{$('cp').innerHTML='<textarea id="cpt" readonly></textarea>';$('cpt').value=s;$('cpt').select()}return}
+  if(k==='replay'){S.rs=0;S.view='reveal';draw();scrollTo(0,0);return}
+  if(k==='edit'){const r=cur(),g=game(r),gm=blank();g.forEach(p=>gm[p.l]={l:p.l,n:p.n,s:p.s,c:{...p.c}});S={view:'quiz',i:0,a:{...r.a},co:r.co,id:r.id,g:g.length>0,gm}}
+  else S={view:'quiz',i:0,a:S.demo?S.a:{},co:S.demo?S.co:cur()?.co||'',id:S.demo?S.id:null};
+  draw();scrollTo(0,0)};
+$('hl').onclick=async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+  if(o){const r=recs.find(x=>x.id===o.dataset.open);S={view:'result',i:0,a:{...r.a},co:r.co,id:r.id};draw();scrollTo(0,0)}
+  if(d){if(!d.dataset.y){d.dataset.y=1;d.textContent=u('sure');return}const id=d.dataset.del;
+    try{await rpc('stage_delete_assessment',{p_id:id})}catch{d.textContent=u('del');delete d.dataset.y;return}
+    recs=recs.filter(x=>x.id!==id);LS.set('bsf-recs',recs);if(S.id===id)S={view:'quiz',i:0,a:{},co:'',id:null};draw()}};
+
+function start(){
+  const l=LS.get('bsf-lang2');if(l===0||l===1)L=l;
+  recs=(LS.get('bsf-recs')||[]).filter(ok);draw();
+  recs.filter(r=>!r.s).forEach(push);
+}
+start();
+}</script>
+</body></html>
