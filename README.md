@@ -7,5 +7,5 @@
 - `stage_assessments`: التقييمات المحفوظة.
 - `stage_assessment_players`: تخمينات ورهانات اللعب الجماعي.
 
-الزائر لا يقرأ الجداول؛ يكتب فقط عبر `stage_save_assessment` و`stage_delete_assessment`.
+الزائر لا يقرأ الجداول؛ يكتب فقط عبر `stage_save_assessment`. الحذف من الموقع متوقف.
 القراءة لأدوار `super_admin` و`project_manager` و`alumni_manager`.

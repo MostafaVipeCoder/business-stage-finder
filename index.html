@@ -118,7 +118,7 @@ pn:['Name','الاسم'],pg:['Stage guess','تخمين المرحلة'],pick:['C
 rev:['Start the reveal','ابدأ الكشف'],r0:['Ready to see where the business stands?','مستعدون لمعرفة أين تقف الشركة؟'],r1:['Reveal the stage','اكشف المرحلة'],r2:['Reveal the priority','اكشف الأولوية'],r3:['See the full result','اعرض النتيجة الكاملة'],
 gs:['guessed stage','خمّن المرحلة'],on:['coins on the top priority','عملات على الأولوية الأولى'],win:['Closest to the truth','الأقرب إلى الواقع'],talk:['Discuss: why did our guesses differ?','ناقشوا: لماذا اختلفت تخميناتنا؟'],replay:['Show the reveal again','أعد عرض الكشف'],
 e0:['Enter at least one player.','أدخل لاعباً واحداً على الأقل.'],e1:['needs a stage guess and exactly 10 coins.','يحتاج إلى تخمين مرحلة و10 عملات بالضبط.'],
-hist:['Saved assessments','التقييمات المحفوظة'],open:['Open','افتح'],del:['Delete','احذف'],sure:['Delete for good?','حذف نهائي؟'],noname:['Unnamed business','شركة بدون اسم'],
+hist:['Saved assessments','التقييمات المحفوظة'],open:['Open','افتح'],noname:['Unnamed business','شركة بدون اسم'],
 foot:['Stages and factors follow Churchill and Lewis, "The Five Stages of Small Business Growth", Harvard Business Review, 1983. The questions, strength levels, actions and scoring were written for this tool. Priority = missing strength × importance at your stage, where critical counts double. This is a guide for discussion, not financial advice. Results you save, including names you enter, are stored by Athar and visible to its team.','المراحل والعوامل مأخوذة من مقال تشرشل ولويس "المراحل الخمس لنمو الشركات الصغيرة"، هارفارد بزنس ريفيو، 1983. أما الأسئلة ومستويات القوة والخطوات وطريقة الحساب فكُتبت لهذه الأداة. الأولوية = القوة الناقصة × أهمية العامل في مرحلتك، والعامل الحاسم يُحسب مضاعفاً. الأداة دليل للنقاش وليست استشارة مالية. النتائج المحفوظة، بما فيها الأسماء التي تكتبها، تُخزَّن لدى أثر ويطّلع عليها فريقها.']};
 const ST=[
 {n:['Existence','الوجود'],m:['You are proving that people will pay and that you can deliver.','أنت تثبت أن العملاء يدفعون وأنك قادر على التسليم.'],q:['Can we get enough customers and deliver well enough to become a real business?','هل نستطيع جذب عملاء كافين وخدمتهم جيداً لنصبح شركة قابلة للاستمرار؟'],r:['Start-up money runs out before enough customers accept the product.','نفاد رأس المال قبل أن يقبل عدد كافٍ من العملاء على المنتج.']},
@@ -244,7 +244,7 @@ function summary(){
 }
 function hist(){
   $('history').hidden=!recs.length||S.view==='bets'||S.view==='reveal'||(S.view==='quiz'&&!!S.g);$('hh').textContent=u('hist');
-  $('hl').innerHTML=[...recs].sort((a,b)=>b.at-a.at).map(r=>{const z=assess(r.a);return`<div class="hist"><div><strong>${esc(nm(r))}</strong> <span class="soft">${dt(r.at)}</span><br>${u('stage')} ${z.s+1}: ${t(ST[z.ix].n)}${z.pri[0]?` · ${u('topp')}: ${t(z.pri[0].f.n)}`:''}</div><div class="row"><button data-open="${esc(r.id)}">${u('open')}</button><button data-del="${esc(r.id)}">${u('del')}</button></div></div>`}).join('');
+  $('hl').innerHTML=[...recs].sort((a,b)=>b.at-a.at).map(r=>{const z=assess(r.a);return`<div class="hist"><div><strong>${esc(nm(r))}</strong> <span class="soft">${dt(r.at)}</span><br>${u('stage')} ${z.s+1}: ${t(ST[z.ix].n)}${z.pri[0]?` · ${u('topp')}: ${t(z.pri[0].f.n)}`:''}</div><div class="row"><button data-open="${esc(r.id)}">${u('open')}</button></div></div>`}).join('');
 }
 function draw(){
   document.documentElement.lang=L?'ar':'en';document.documentElement.dir=L?'rtl':'ltr';
@@ -260,7 +260,7 @@ const ok=r=>{try{return r&&typeof r.id==='string'&&typeof r.co==='string'&&r.don
 const busy={};
 async function push(r){
   if(busy[r.id]){busy[r.id]=2;return}busy[r.id]=1;
-  try{await rpc('stage_save_assessment',{p:payload(r)});const again=busy[r.id]===2;delete busy[r.id];const c=recs.find(x=>x.id===r.id);if(!c){await rpc('stage_delete_assessment',{p_id:r.id});return}if(again)return push(c);c.s=1;LS.set('bsf-recs',recs)}catch{delete busy[r.id]}
+  try{await rpc('stage_save_assessment',{p:payload(r)});const again=busy[r.id]===2;delete busy[r.id];const c=recs.find(x=>x.id===r.id);if(!c)return;if(again)return push(c);c.s=1;LS.set('bsf-recs',recs)}catch{delete busy[r.id]}
 }
 function save(r){delete r.s;recs=recs.filter(x=>x.id!==r.id).concat(r);LS.set('bsf-recs',recs);push(r)}
 
@@ -287,11 +287,7 @@ $('result').onclick=async e=>{const b=e.target.closest('[data-b]');if(!b)return;
   if(k==='edit'){const r=cur(),g=game(r),gm=blank();g.forEach(p=>gm[p.l]={l:p.l,n:p.n,s:p.s,c:{...p.c}});S={view:'quiz',i:0,a:{...r.a},co:r.co,id:r.id,g:g.length>0,gm}}
   else S={view:'quiz',i:0,a:S.demo?S.a:{},co:S.demo?S.co:cur()?.co||'',id:S.demo?S.id:null};
   draw();scrollTo(0,0)};
-$('hl').onclick=async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
-  if(o){const r=recs.find(x=>x.id===o.dataset.open);S={view:'result',i:0,a:{...r.a},co:r.co,id:r.id};draw();scrollTo(0,0)}
-  if(d){if(!d.dataset.y){d.dataset.y=1;d.textContent=u('sure');return}const id=d.dataset.del;
-    try{await rpc('stage_delete_assessment',{p_id:id})}catch{d.textContent=u('del');delete d.dataset.y;return}
-    recs=recs.filter(x=>x.id!==id);LS.set('bsf-recs',recs);if(S.id===id)S={view:'quiz',i:0,a:{},co:'',id:null};draw()}};
+$('hl').onclick=e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=recs.find(x=>x.id===o.dataset.open);S={view:'result',i:0,a:{...r.a},co:r.co,id:r.id};draw();scrollTo(0,0)};
 
 function start(){
   const l=LS.get('bsf-lang2');if(l===0||l===1)L=l;
